@@ -1,36 +1,195 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 音楽家向けポートフォリオ／公演案内サイト
 
-## Getting Started
+Next.js（App Router）で作った、演奏家・指揮者・声楽家などの公式サイトです。  
+初期案件は **セクション単位のオーダーメイド** を前提にしており、各ブロックは独立したコンポーネント（レゴ）として着脱できます。
 
-First, run the development server:
+## 技術スタック
+
+- Next.js 16（App Router / TypeScript）
+- Tailwind CSS 4
+- shadcn/ui
+- lucide-react
+- デプロイ先: Vercel（Hobby 無料枠を想定）
+
+## ローカル開発
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 1. 新しい依頼者用サイトを作成する手順
 
-## Learn More
+依頼者ごとにリポジトリを複製し、**出したいセクションだけを残して中身を書き換える**運用です。汎用テンプレート化は案件が溜まってからで構いません。
 
-To learn more about Next.js, take a look at the following resources:
+### 1-1. リポジトリを用意する
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+GitHub Template から作成するか（後述）、このリポジトリをコピーします。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git clone <このリポジトリのURL> <新しいサイトのディレクトリ名>
+cd <新しいサイトのディレクトリ名>
+npm install
+```
 
-## Deploy on Vercel
+### 1-2. セクションの着脱（`src/app/page.tsx`）
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+トップページは、セクションを上から並べるだけです。並び替えや非表示は **1行の移動／コメントアウト** で完了します。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```tsx
+<Hero />
+<Profile />
+<News />
+<Schedule />
+{/* <Discography /> */}
+<Media />
+<Contact />
+```
+
+ナビの項目は `src/components/layout/Header.tsx` 先頭の `nav` 配列を、出したセクションに合わせて揃えてください。
+
+### 1-3. 各ブロックの文言・公演情報を書き換える
+
+本文は **そのコンポーネントファイルの先頭** にあります。該当ファイルを開いてダミーデータを差し替えます。
+
+| ファイル | 内容 |
+| --- | --- |
+| `src/data/site.ts` | 氏名、サイトタイトル、SNS、制作担当メール |
+| `src/components/layout/Header.tsx` | ナビゲーション |
+| `src/components/layout/Footer.tsx` | フッター・制作相談リンク |
+| `src/components/sections/Hero.tsx` | メインビジュアル、氏名、肩書き、キャッチコピー |
+| `src/components/sections/Profile.tsx` | 写真付きプロフィール、略歴 |
+| `src/components/sections/News.tsx` | お知らせ（オプション） |
+| `src/components/sections/Schedule.tsx` | 今後／過去の公演 |
+| `src/components/sections/Discography.tsx` | CD・録音・著書（オプション） |
+| `src/components/sections/Media.tsx` | YouTube / 音源 |
+| `src/components/sections/Contact.tsx` | 奏者への問い合わせ |
+
+問い合わせは次の2系統です。
+
+- `Contact.tsx` … 奏者本人への出演依頼・レッスンなど（トップページ）
+- `src/data/site.ts` の `creator` … サイト制作者への制作相談（`/consult`。フッターの小さなリンクからのみ）
+
+運用・ドメイン費用のFAQは奏者のトップには出さず、制作相談ページにだけ表示します。制作相談を消す場合は `creator.enabled` を `false` にします。
+
+日付は `YYYY-MM-DD` 形式です。本日以降は「今後の公演」、それより前は「過去の公演」として自動分類されます。
+
+### 1-4. 色を変える
+
+カラーパレットは `src/app/globals.css` の `:root` にまとめています。`--brand`（金）、`--background`、`--ink` などを変えるとサイト全体に反映されます。
+
+### 1-5. 画像を差し替える
+
+画像は `public/images/` に置き、各セクション先頭のデータで `/images/ファイル名.jpg` のように指定します。
+
+```
+public/images/
+  hero.jpg        # ファーストビュー（横長推奨）
+  profile.jpg     # プロフィール写真
+  flyer-1.jpg     # 公演フライヤー（任意）
+```
+
+### 1-6. 確認してデプロイする
+
+```bash
+npm run dev    # 見た目の確認
+npm run build  # 本番ビルドが通ることを確認
+```
+
+問題なければ GitHub に push し、Vercel へ連携します。
+
+---
+
+## 2. GitHub Template Repository として使う方法
+
+このリポジトリをテンプレート化すると、依頼者ごとに「空の履歴から」新しいリポジトリを作れます。
+
+### 2-1. テンプレートにする（初回のみ）
+
+1. GitHub でこのリポジトリの **Settings** を開く
+2. **General** の **Template repository** にチェックを入れる
+
+### 2-2. 新しいサイト用リポジトリを作る
+
+1. リポジトリページ右上の **Use this template** → **Create a new repository**
+2. Owner / Repository name を入力して作成する
+3. クローンして各セクション先頭のデータと `public/images/` を差し替える
+
+CLI の場合:
+
+```bash
+gh repo create <新しいリポジトリ名> --template <owner>/<このテンプレートのリポジトリ名> --public --clone
+```
+
+プライベートで納品する場合は `--private` を使ってください。
+
+---
+
+## 3. Vercel へのデプロイとドメイン
+
+Hobby プラン（無料枠）で個人の公式サイト規模なら、通常はこのまま公開できます。
+
+### 3-1. デプロイ手順
+
+1. [Vercel](https://vercel.com) にサインインする（GitHub アカウント連携が簡単です）
+2. **Add New… → Project** から、対象の GitHub リポジトリを Import
+3. Framework Preset が Next.js になっていることを確認し、**Deploy** を押す
+4. 完了すると `https://<プロジェクト名>.vercel.app` で公開されます
+
+以降は `main`（または連携したブランチ）へ push するたびに自動デプロイされます。
+
+### 3-2. 無料ドメイン（`.vercel.app`）で運用する
+
+- 追加費用はかかりません
+- SSL（HTTPS）も自動で付与されます
+- 名刺やチラシに載せるURLとしてはやや長いですが、まずはこのままで問題ありません
+
+独自ドメインがまだ決まっていない依頼者には、この無料URLで先行公開できます。
+
+### 3-3. 独自ドメインを設定する
+
+Vercel Hobby でも独自ドメインの接続は可能です。ドメインそのものの取得・更新費だけが別途かかります。
+
+1. ドメイン登録事業者（お名前.com、Google Domains 後継、Cloudflare など）でドメインを取得する
+2. Vercel の対象プロジェクト → **Settings → Domains** にドメインを追加する
+3. 画面の指示どおり、登録事業者側に DNS レコード（A / CNAME など）を設定する
+4. 発行まで数分〜48時間かかることがあります。完了後は HTTPS が自動で有効になります
+
+費用の目安:
+
+| 項目 | 目安 |
+| --- | --- |
+| Vercel Hobby（ホスティング / SSL） | 無料 |
+| `.vercel.app` サブドメイン | 無料 |
+| 独自ドメインの取得・更新 | 年間およそ 1,000〜3,000円（TLDによる） |
+| 別途サーバー契約 | 不要（Vercel がホスティング） |
+
+アクセスが非常に多い、またはチーム機能が必要になった場合のみ、Vercel の有料プランを検討してください。
+
+---
+
+## ディレクトリ構成（主要部分）
+
+```
+src/
+  app/page.tsx                 # セクションを並べるだけ
+  app/consult/page.tsx         # 制作担当への問い合わせ
+  data/site.ts                 # 氏名・SNS・制作担当メール
+  components/
+    layout/Header.tsx
+    layout/Footer.tsx
+    sections/Hero.tsx
+    sections/Profile.tsx
+    sections/News.tsx
+    sections/Schedule.tsx
+    sections/Discography.tsx
+    sections/Media.tsx
+    sections/Contact.tsx
+public/images/
+```
+
+案件ごとに該当コンポーネントを直接編集してください。共通化が必要になったら、その時点でデータ層を足します。
