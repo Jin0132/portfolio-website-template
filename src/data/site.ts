@@ -17,7 +17,6 @@ export const site = {
   },
   creator: {
     enabled: true,
-    email: "inkt.0132@icloud.com",
     pagePath: "/consult",
     pageTitle: "Webサイト制作のご相談",
     pageDescription:
@@ -26,9 +25,7 @@ export const site = {
     heading: "Webサイト制作のご相談",
     intro:
       "このサイトと同構成の公式ページ作成について、費用や公開方法を含めてご案内します。奏者への出演依頼などは、トップページのお問い合わせをご利用ください。",
-    mailSubject: "音楽家サイト制作についての問い合わせ",
-    emailCta: "メールで問い合わせる",
-    formSubmit: "メールを作成する",
+    formSubmit: "送信する",
     formName: "お名前",
     formEmail: "返信先メールアドレス",
     formMessage: "ご相談内容",

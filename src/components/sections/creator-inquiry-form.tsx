@@ -1,45 +1,39 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
 
+import { submitCreatorInquiry, type InquiryState } from "@/app/consult/actions";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
 
-function buildMailto(name: string, replyTo: string, message: string) {
-  const { email, mailSubject } = site.creator;
-  const body = [
-    `お名前: ${name}`,
-    `返信先: ${replyTo}`,
-    "",
-    message,
-  ].join("\n");
-
-  return `mailto:${email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
-}
+const initialState: InquiryState = { status: "idle" };
 
 export function CreatorInquiryForm() {
   const { creator } = site;
-  const [error, setError] = useState("");
+  const [state, formAction, pending] = useActionState(
+    submitCreatorInquiry,
+    initialState,
+  );
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const replyTo = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-
-    if (!name || !replyTo || !message) {
-      setError("未入力の項目があります。");
-      return;
-    }
-
-    setError("");
-    window.location.href = buildMailto(name, replyTo, message);
+  if (state.status === "success") {
+    return (
+      <p className="text-sm leading-7 text-foreground/85">
+        送信を受け付けました。内容を確認のうえ、折り返しご連絡します。
+      </p>
+    );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form action={formAction} className="space-y-5">
+      <label className="sr-only">
+        会社名
+        <input
+          name="company"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </label>
       <label className="block space-y-2 text-sm">
         <span className="tracking-wide text-foreground">{creator.formName}</span>
         <input
@@ -47,6 +41,7 @@ export function CreatorInquiryForm() {
           type="text"
           autoComplete="name"
           required
+          maxLength={200}
           className="h-11 w-full rounded-none border border-border bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
         />
       </label>
@@ -66,19 +61,20 @@ export function CreatorInquiryForm() {
           name="message"
           required
           rows={7}
+          maxLength={5000}
           className="w-full resize-y rounded-none border border-border bg-background px-3 py-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
         />
       </label>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-      <p className="text-xs leading-6 text-muted-foreground">
-        送信するとメールアプリが開き、内容が {creator.email} 宛の下書きになります。
-      </p>
+      {state.status === "error" ? (
+        <p className="text-sm text-destructive">{state.message}</p>
+      ) : null}
       <Button
         type="submit"
         size="lg"
+        disabled={pending}
         className="h-11 rounded-none bg-ink px-6 tracking-widest text-footer-foreground hover:bg-ink/85"
       >
-        {creator.formSubmit}
+        {pending ? "送信中…" : creator.formSubmit}
       </Button>
     </form>
   );

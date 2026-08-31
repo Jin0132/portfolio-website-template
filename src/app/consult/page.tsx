@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Mail } from "lucide-react";
 
 import { CreatorInquiryForm } from "@/components/sections/creator-inquiry-form";
 import {
@@ -10,7 +9,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -38,17 +36,6 @@ export default function ConsultPage() {
 
         <div className="mt-10 border border-border bg-card p-6 sm:p-8">
           <CreatorInquiryForm />
-          <div className="mt-6">
-            <Button
-              nativeButton={false}
-              variant="outline"
-              className="rounded-none tracking-widest"
-              render={<a href={`mailto:${creator.email}?subject=${encodeURIComponent(creator.mailSubject)}`} />}
-            >
-              <Mail className="size-4" />
-              {creator.emailCta}
-            </Button>
-          </div>
         </div>
 
         {faq.length > 0 ? (
