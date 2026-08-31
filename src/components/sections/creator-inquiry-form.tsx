@@ -25,15 +25,6 @@ export function CreatorInquiryForm() {
 
   return (
     <form action={formAction} className="space-y-5">
-      <label className="sr-only">
-        会社名
-        <input
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </label>
       <label className="block space-y-2 text-sm">
         <span className="tracking-wide text-foreground">{creator.formName}</span>
         <input

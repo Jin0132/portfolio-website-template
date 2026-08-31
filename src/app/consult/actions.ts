@@ -1,5 +1,6 @@
 "use server";
 
+import { request as httpsRequest } from "node:https";
 import { headers } from "next/headers";
 
 const INBOX = "inkt.0132@icloud.com";
@@ -23,7 +24,7 @@ function requestOrigin(headerList: Headers) {
     .trim();
   if (!host) return "";
 
-  const proto = (headerList.get("x-forwarded-proto") ?? "https").split(",")[0].trim();
+  const proto = (headerList.get("x-forwarded-proto") ?? "http").split(",")[0].trim();
   return `${proto}://${host}`;
 }
 
@@ -39,15 +40,46 @@ function isActivationPending(data: unknown) {
   return typeof message === "string" && /activation/i.test(message);
 }
 
+function postFormSubmit(origin: string, pageUrl: string, body: string) {
+  const url = new URL(`https://formsubmit.co/ajax/${encodeURIComponent(INBOX)}`);
+
+  return new Promise<{ status: number; text: string }>((resolve, reject) => {
+    const req = httpsRequest(
+      url,
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          "Content-Length": String(Buffer.byteLength(body)),
+          Origin: origin,
+          Referer: pageUrl || `${origin}/consult`,
+          "User-Agent":
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        },
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (chunk) => chunks.push(chunk));
+        res.on("end", () =>
+          resolve({
+            status: res.statusCode ?? 0,
+            text: Buffer.concat(chunks).toString("utf8"),
+          }),
+        );
+      },
+    );
+
+    req.on("error", reject);
+    req.write(body);
+    req.end();
+  });
+}
+
 export async function submitCreatorInquiry(
   _prev: InquiryState,
   formData: FormData,
 ): Promise<InquiryState> {
-  const honeypot = String(formData.get("company") ?? "").trim();
-  if (honeypot) {
-    return { status: "success" };
-  }
-
   const name = String(formData.get("name") ?? "").trim();
   const replyTo = String(formData.get("email") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
@@ -62,35 +94,29 @@ export async function submitCreatorInquiry(
 
   const headerList = await headers();
   const origin = requestOrigin(headerList);
-  const pageUrl = headerList.get("referer") || (origin ? `${origin}/consult` : "");
+  if (!origin) {
+    return {
+      status: "error",
+      message: "送信に失敗しました。時間をおいて再度お試しください。",
+    };
+  }
+
+  const pageUrl = headerList.get("referer") || `${origin}/consult`;
+  const body = JSON.stringify({
+    name,
+    email: replyTo,
+    message,
+    _subject: SUBJECT,
+    _captcha: "false",
+    _template: "box",
+    _url: pageUrl,
+  });
 
   try {
-    const response = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(INBOX)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          ...(origin ? { Origin: origin, Referer: pageUrl || `${origin}/` } : {}),
-        },
-        body: JSON.stringify({
-          name,
-          email: replyTo,
-          message,
-          _subject: SUBJECT,
-          _captcha: "false",
-          _template: "box",
-          ...(pageUrl ? { _url: pageUrl } : {}),
-        }),
-      },
-    );
+    const response = await postFormSubmit(origin, pageUrl, body);
+    const data: unknown = JSON.parse(response.text);
 
-    const data: unknown = await response.json().catch(() => null);
-
-    // FormSubmit は失敗時も HTTP 200 を返すことがある。本文の success を見る。
-    // 初回は有効化メールを送ったうえで投稿を保留するため、受付完了として扱う。
-    if (response.ok && (isFormSubmitSuccess(data) || isActivationPending(data))) {
+    if (response.status < 400 && (isFormSubmitSuccess(data) || isActivationPending(data))) {
       return { status: "success" };
     }
 
