@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { site } from "@/data/site";
 
 import "./globals.css";
@@ -20,8 +18,8 @@ const notoSerifJp = Noto_Serif_JP({
 });
 
 export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
+  title: "種類を選択",
+  description: "会社用、イベント用、アーティスト用から、見本を選びます。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -31,9 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${notoSansJp.variable} ${notoSerifJp.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <Header />
         {children}
-        <Footer />
       </body>
     </html>
   );

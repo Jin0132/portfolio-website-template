@@ -5,15 +5,15 @@ import { Button } from "@/components/ui/button";
 
 const hero = {
   image: "/images/hero.jpg",
-  imageAlt: "コンサートホールのグランドピアノ",
-  name: "高橋 奏",
-  nameEn: "Kanade Takahashi",
-  title: "ピアニスト",
+  imageAlt: "客席から見た舞台",
+  name: "青葉 リン",
+  nameEn: "Rin Aoba",
+  title: "公開する仕事",
   catchcopy:
-    "古典から近現代まで幅広いレパートリーを持ち、室内楽とソロの両面で活動するピアニストです。",
-  ctaLabel: "最新の公演を見る",
+    "人前に出す仕事と、形に残す仕事の両方を続けています。音、言葉、絵など、公開するかたちは仕事ごとに変えています。",
+  ctaLabel: "最新の予定を見る",
   ctaHref: "#schedule",
-  nextConcert: "Next: 2026年9月20日（日） 高橋奏ピアノリサイタル",
+  nextConcert: "Next: 2027年1月12日（火） 午後のコンサート",
 };
 
 export function Hero() {

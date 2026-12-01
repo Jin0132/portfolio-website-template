@@ -1,10 +1,11 @@
 import { Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { templateMode } from "@/data/template";
 
 const contact = {
   message:
-    "出演依頼、共演のご相談、レッスンに関するお問い合わせは、下記よりご連絡ください。通常、数日以内にご返信いたします。",
+    "出演、制作、掲載に関するご相談は、下記よりご連絡ください。通常、数日以内にご返信いたします。",
   email: "contact@example.com",
   formUrl: "https://forms.gle/example",
   formCta: "フォームを開く",
@@ -22,28 +23,52 @@ export function Contact() {
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           {contact.formUrl ? (
-            <Button
-              nativeButton={false}
-              size="lg"
-              className="h-11 rounded-none bg-ink px-6 tracking-widest text-footer-foreground hover:bg-ink/85"
-              render={
-                <a href={contact.formUrl} target="_blank" rel="noopener noreferrer" />
-              }
-            >
-              {contact.formCta}
-            </Button>
+            templateMode ? (
+              <Button
+                type="button"
+                disabled
+                size="lg"
+                className="h-11 rounded-none bg-ink px-6 tracking-widest text-footer-foreground"
+              >
+                {contact.formCta}
+              </Button>
+            ) : (
+              <Button
+                nativeButton={false}
+                size="lg"
+                className="h-11 rounded-none bg-ink px-6 tracking-widest text-footer-foreground hover:bg-ink/85"
+                render={
+                  <a href={contact.formUrl} target="_blank" rel="noopener noreferrer" />
+                }
+              >
+                {contact.formCta}
+              </Button>
+            )
           ) : null}
           {contact.email ? (
-            <Button
-              nativeButton={false}
-              variant="outline"
-              size="lg"
-              className="h-11 rounded-none tracking-widest"
-              render={<a href={`mailto:${contact.email}`} />}
-            >
-              <Mail className="size-4" />
-              {contact.emailCta}
-            </Button>
+            templateMode ? (
+              <Button
+                type="button"
+                disabled
+                variant="outline"
+                size="lg"
+                className="h-11 rounded-none tracking-widest"
+              >
+                <Mail className="size-4" />
+                {contact.emailCta}
+              </Button>
+            ) : (
+              <Button
+                nativeButton={false}
+                variant="outline"
+                size="lg"
+                className="h-11 rounded-none tracking-widest"
+                render={<a href={`mailto:${contact.email}`} />}
+              >
+                <Mail className="size-4" />
+                {contact.emailCta}
+              </Button>
+            )
           ) : null}
         </div>
       </div>

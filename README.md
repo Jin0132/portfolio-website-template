@@ -1,6 +1,6 @@
-# 音楽家向けポートフォリオ／公演案内サイト
+# 公式サイトの見本（演奏・制作）
 
-Next.js（App Router）で作った、演奏家・指揮者・声楽家などの公式サイトです。  
+Next.js（App Router）で作った、演奏家にも、それ以外のクリエイターにも読み替えられる公式サイトの見本です。  
 初期案件は **セクション単位のオーダーメイド** を前提にしており、各ブロックは独立したコンポーネント（レゴ）として着脱できます。
 
 ## 技術スタック
@@ -38,9 +38,19 @@ cd <新しいサイトのディレクトリ名>
 npm install
 ```
 
-### 1-2. セクションの着脱（`src/app/page.tsx`）
+### 納品するときに消すもの
 
-トップページは、セクションを上から並べるだけです。並び替えや非表示は **1行の移動／コメントアウト** で完了します。
+受注して納品サイトを作るときは、`src/data/template.ts` の `templateMode` を `false` にする。
+
+これで次が消える。中身の並びは変わらない。
+
+- 各ページ上部の「種類を選び直す」と、アーティスト用のプレビュー表示
+
+`false` にすると、フッターの「このサイトと同構成のWebサイト作成をご希望の方へ」、「フォームを開く」、「メールで連絡する」が動く。`true` のあいだは、これらのボタンは押せない。
+
+### 1-2. セクションの着脱（`src/app/artist/page.tsx`）
+
+アーティスト用は、セクションを上から並べるだけです。並び替えや非表示は **1行の移動／コメントアウト** で完了します。
 
 ```tsx
 <Hero />
@@ -52,9 +62,9 @@ npm install
 <Contact />
 ```
 
-ナビの項目は `src/components/layout/Header.tsx` 先頭の `nav` 配列を、出したセクションに合わせて揃えてください。
+ナビの項目は `src/data/frames.ts` の、選んだ種類の `nav` を、出したセクションに合わせて揃えてください。
 
-### 1-3. 各ブロックの文言・公演情報を書き換える
+### 1-3. 各ブロックの文言・予定を書き換える
 
 本文は **そのコンポーネントファイルの先頭** にあります。該当ファイルを開いてダミーデータを差し替えます。
 
@@ -66,23 +76,23 @@ npm install
 | `src/components/sections/Hero.tsx` | メインビジュアル、氏名、肩書き、キャッチコピー |
 | `src/components/sections/Profile.tsx` | 写真付きプロフィール、略歴 |
 | `src/components/sections/News.tsx` | お知らせ（オプション） |
-| `src/components/sections/Schedule.tsx` | 今後／過去の公演 |
+| `src/components/sections/Schedule.tsx` | 今後／これまでの予定 |
 | `src/components/sections/Discography.tsx` | CD・録音・著書（オプション） |
 | `src/components/sections/Media.tsx` | YouTube / 音源 |
-| `src/components/sections/Contact.tsx` | 奏者への問い合わせ |
+| `src/components/sections/Contact.tsx` | 本人への問い合わせ |
 
 問い合わせは次の2系統です。
 
-- `Contact.tsx` … 奏者本人への出演依頼・レッスンなど（トップページ）
+- `Contact.tsx` … 本人への仕事の依頼（トップページ）
 - `src/data/site.ts` の `creator` … サイト制作者への制作相談（`/consult`。フッターの小さなリンクからのみ）
 
-運用・ドメイン費用のFAQは奏者のトップには出さず、制作相談ページにだけ表示します。制作相談を消す場合は `creator.enabled` を `false` にします。
+運用・ドメイン費用のFAQはトップには出さず、制作相談ページにだけ表示します。制作相談を消す場合は `creator.enabled` を `false` にします。
 
-日付は `YYYY-MM-DD` 形式です。本日以降は「今後の公演」、それより前は「過去の公演」として自動分類されます。
+日付は `YYYY-MM-DD` 形式です。本日以降は「今後の予定」、それより前は「これまでの予定」として自動分類されます。
 
 ### 1-4. 色を変える
 
-カラーパレットは `src/app/globals.css` の `:root` にまとめています。`--brand`（金）、`--background`、`--ink` などを変えるとサイト全体に反映されます。
+カラーパレットは `src/app/globals.css` の `:root` にまとめています。`--brand`（アクセント）、`--background`、`--ink` などを変えるとサイト全体に反映されます。
 
 ### 1-5. 画像を差し替える
 

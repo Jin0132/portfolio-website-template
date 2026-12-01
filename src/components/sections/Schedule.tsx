@@ -6,71 +6,66 @@ import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { SiteImage } from "@/components/site-image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatDateJa, splitConcerts, type Concert } from "@/lib/schedule";
+import { formatDateJa, isPerformance, splitConcerts, type Concert } from "@/lib/schedule";
 import { cn } from "@/lib/utils";
 
 const concerts: Concert[] = [
   {
-    id: "recital-2026-09",
-    title: "高橋奏ピアノリサイタル",
+    id: "showing-2026-09",
+    kind: "公開",
+    title: "午後の公開",
     date: "2026-09-20",
-    venue: "東京文化会館 小ホール",
+    venue: "市の文化ホール 小ホール",
     openTime: "13:30",
     startTime: "14:00",
-    program: [
-      "J.S.バッハ：パルティータ第1番 変ロ長調 BWV 825",
-      "ベートーヴェン：ピアノソナタ第31番 変イ長調 Op.110",
-      "ショパン：バラード第4番 ヘ短調 Op.52",
-    ],
-    ticketUrl: "https://example.com/tickets/recital-2026-09",
+    program: ["前半: これまでの仕事から", "後半: 新しい仕事から"],
+    ticketUrl: "https://example.com/events/2026-09",
     flyerImage: "/images/flyer-1.jpg",
-    description: "バッハからショパンまで、響きの移ろいを辿る午後のリサイタルです。",
+    description: "これまでの仕事と、新しい仕事を続けて見せる会です。",
   },
   {
-    id: "chamber-2026-11",
-    title: "Evening Chamber Vol.5",
+    id: "session-2026-11",
+    kind: "ライブ",
+    title: "共同のライブ Vol.5",
     date: "2026-11-08",
-    venue: "津田ホール",
+    venue: "市内の小ホール",
     openTime: "18:00",
     startTime: "18:30",
-    program: [
-      "シューベルト：ピアノ五重奏曲「ます」",
-      "ドヴォルザーク：ピアノ四重奏曲第2番",
-    ],
-    ticketUrl: "https://example.com/tickets/chamber-2026-11",
+    program: ["ゲストとの共同発表", "質疑と案内"],
+    ticketUrl: "https://example.com/events/2026-11",
     flyerImage: "/images/flyer-2.jpg",
-    description: "弦とピアノによる秋の室内楽。ゲスト奏者を迎えて開催します。",
+    description: "ゲストを迎えて行う、秋の共同の会です。",
   },
   {
-    id: "outreach-2027-01",
-    title: "新春アウトリーチコンサート",
+    id: "open-2027-01",
+    kind: "コンサート",
+    title: "午後のコンサート",
     date: "2027-01-12",
     venue: "区立文化センター ホール",
     startTime: "11:00",
-    program: ["子ども向けプログラム（約50分・解説つき）"],
-    description: "未就学児から入場できる、お話付きのコンサートです。",
+    program: ["はじめての人向けの公開（約50分・解説つき）"],
+    description: "仕事の見方を交えながら、短く公開する会です。",
   },
   {
-    id: "chamber-2026-05",
-    title: "Evening Chamber Vol.4",
+    id: "session-2026-05",
+    kind: "展示",
+    title: "共同の展示 Vol.4",
     date: "2026-05-16",
-    venue: "浜離宮朝日ホール",
+    venue: "市内のホール",
     openTime: "18:00",
     startTime: "18:30",
-    program: ["ブラームス：ピアノ四重奏曲第1番 ト短調 Op.25"],
+    program: ["共同発表 1本"],
     flyerImage: "/images/flyer-2.jpg",
   },
   {
-    id: "recital-2026-03",
-    title: "スプリング・リサイタル",
+    id: "showing-2026-03",
+    kind: "公開",
+    title: "春の公開",
     date: "2026-03-22",
-    venue: "第一生命ホール",
+    venue: "市内のホール",
     openTime: "13:30",
     startTime: "14:00",
-    program: [
-      "モーツァルト：ピアノソナタ第11番 イ長調 K.331",
-      "ドビュッシー：映像 第1集",
-    ],
+    program: ["前半: 短い仕事を数点", "後半: まとまった仕事を1点"],
     flyerImage: "/images/flyer-1.jpg",
   },
 ];
@@ -82,6 +77,7 @@ function ConcertCard({
   item: Concert;
   emphasized?: boolean;
 }) {
+  const performance = isPerformance(item);
   return (
     <Card
       className={cn(
@@ -102,6 +98,9 @@ function ConcertCard({
         </div>
       ) : null}
       <CardHeader className="pt-5">
+        {item.kind ? (
+          <p className="text-xs tracking-[0.28em] text-brand">{item.kind}</p>
+        ) : null}
         <p className="font-heading text-sm tracking-widest text-brand-strong">
           {formatDateJa(item.date)}
         </p>
@@ -111,13 +110,13 @@ function ConcertCard({
         <ul className="space-y-2 text-sm text-muted-foreground">
           <li className="flex items-start gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0" />
-            <span>会場: {item.venue}</span>
+            <span>{performance ? "会場" : "場所"}: {item.venue}</span>
           </li>
           <li className="flex items-start gap-2">
             <Clock className="mt-0.5 size-4 shrink-0" />
             <span>
-              {item.openTime ? `開場 ${item.openTime} / ` : ""}
-              開演 {item.startTime}
+              {performance && item.openTime ? `開場 ${item.openTime} / ` : ""}
+              {performance ? "開演" : "開始"} {item.startTime}
             </span>
           </li>
         </ul>
@@ -125,7 +124,7 @@ function ConcertCard({
           <p className="text-sm leading-7 text-foreground/80">{item.description}</p>
         ) : null}
         <div>
-          <p className="text-xs tracking-[0.24em] text-brand-strong uppercase">プログラム</p>
+          <p className="text-xs tracking-[0.24em] text-brand-strong uppercase">内容</p>
           <ul className="mt-2 space-y-1 text-sm leading-7 text-foreground/85">
             {item.program.map((piece) => (
               <li key={piece}>{piece}</li>
@@ -141,7 +140,7 @@ function ConcertCard({
               <a href={item.ticketUrl} target="_blank" rel="noopener noreferrer" />
             }
           >
-            チケット
+            {performance ? "チケット" : "詳細"}
             <ArrowUpRight className="size-4" />
           </Button>
         ) : null}
@@ -159,9 +158,9 @@ export function Schedule() {
     <section id="schedule" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <p className="text-xs tracking-[0.38em] text-brand-strong uppercase">Schedule</p>
-        <h2 className="mt-3 font-heading text-4xl tracking-[0.08em]">公演案内</h2>
+        <h2 className="mt-3 font-heading text-4xl tracking-[0.08em]">予定</h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
-          今後の公演と過去の公演を切り替えてご覧いただけます。直近の公演は強調表示しています。
+          今後の予定と、これまでの予定を切り替えてご覧いただけます。直近の予定は強調表示しています。
         </p>
 
         <div className="mt-12">
@@ -176,7 +175,7 @@ export function Schedule() {
                   : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
-              今後の公演
+              今後の予定
               <span className="ml-2 text-xs tabular-nums">({upcoming.length})</span>
             </button>
             <button
@@ -189,7 +188,7 @@ export function Schedule() {
                   : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
-              過去の公演
+              これまでの予定
               <span className="ml-2 text-xs tabular-nums">({past.length})</span>
             </button>
           </div>
@@ -197,8 +196,8 @@ export function Schedule() {
           {items.length === 0 ? (
             <p className="mt-8 text-sm text-muted-foreground">
               {tab === "upcoming"
-                ? "現在、予定されている公演はありません。"
-                : "過去の公演はまだ登録されていません。"}
+                ? "現在、予定されているものはありません。"
+                : "これまでの予定はまだ登録されていません。"}
             </p>
           ) : (
             <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">

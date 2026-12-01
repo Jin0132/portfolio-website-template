@@ -7,7 +7,7 @@
 /*
   カラーパレット（ここを変えるとサイト全体の色が切り替わります）
   --background / --foreground : 背景と本文
-  --brand / --brand-strong    : 金のアクセント
+  --brand / --brand-strong    : 青のアクセント
   --ink                       : ボタンなどの濃色
   --surface                   : セクションの薄い地色
   --footer                    : フッター背景
@@ -66,9 +66,9 @@
 :root {
   --background: oklch(0.975 0.012 85);
   --foreground: oklch(0.22 0.02 55);
-  --brand: oklch(0.78 0.08 80);
-  --brand-foreground: oklch(0.22 0.02 55);
-  --brand-strong: oklch(0.55 0.07 70);
+  --brand: oklch(0.72 0.09 230);
+  --brand-foreground: oklch(0.25 0.04 250);
+  --brand-strong: oklch(0.45 0.11 245);
   --ink: oklch(0.22 0.02 50);
   --surface: oklch(0.96 0.015 85);
   --footer: oklch(0.18 0.02 55);
@@ -88,7 +88,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.88 0.02 80);
   --input: oklch(0.88 0.02 80);
-  --ring: oklch(0.62 0.08 75);
+  --ring: oklch(0.55 0.08 235);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

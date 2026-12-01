@@ -59,7 +59,7 @@ export default function ConsultPage() {
         ) : null}
 
         <p className="mt-16 text-sm text-muted-foreground">
-          <Link href="/" className="underline-offset-4 hover:underline">
+          <Link href="/artist" className="underline-offset-4 hover:underline">
             {site.name} の公式サイトへ戻る
           </Link>
         </p>

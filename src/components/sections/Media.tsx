@@ -15,13 +15,13 @@ type AudioItem = {
 const media: Array<YoutubeItem | AudioItem> = [
   {
     type: "youtube",
-    title: "演奏映像（サンプル）",
+    title: "活動の映像（サンプル）",
     youtubeId: "M7lc1UVf-VE",
     description: "YouTube埋め込みのサンプルです。youtubeId を差し替えてください。",
   },
   {
     type: "youtube",
-    title: "室内楽より（サンプル）",
+    title: "もう一本の映像（サンプル）",
     youtubeId: "M7lc1UVf-VE",
     description: "2本目の埋め込み枠です。本番では別の動画IDを指定します。",
   },

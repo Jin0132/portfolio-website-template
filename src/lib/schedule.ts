@@ -3,6 +3,8 @@ export type Concert = {
   title: string;
   date: string;
   venue: string;
+  /** コンサートとライブだけ、開場・開演・チケットを出す。それ以外は場所と開始。 */
+  kind?: "コンサート" | "ライブ" | "展示" | "公開" | "その他";
   openTime?: string;
   startTime: string;
   program: string[];
@@ -10,6 +12,10 @@ export type Concert = {
   flyerImage?: string;
   description?: string;
 };
+
+export function isPerformance(item: Concert) {
+  return item.kind === "コンサート" || item.kind === "ライブ";
+}
 
 function toIsoDate(date: Date) {
   return date.toISOString().slice(0, 10);

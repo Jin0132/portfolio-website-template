@@ -2,19 +2,19 @@ import { SiteImage } from "@/components/site-image";
 
 const works = [
   {
-    title: "Evening Chamber Vol.1",
+    title: "仕事のかたち 2024",
     year: "2024",
-    kind: "CD",
+    kind: "作品集",
     image: "/images/flyer-2.jpg",
-    description: "弦とピアノによる室内楽シリーズ第1作。シューベルトを中心に収録しています。",
-    url: "https://example.com/discography/evening-chamber-1",
+    description: "その年に公開した仕事を、音や文章や図で残した見本です。",
+    url: "https://example.com/works/2024",
   },
   {
-    title: "Piano Recital 2023",
+    title: "公開の記録 2023",
     year: "2023",
-    kind: "録音",
+    kind: "記録",
     image: "/images/flyer-1.jpg",
-    description: "リサイタルライヴより、バッハとベートーヴェンを抜粋して公開しています。",
+    description: "人前での発表から、一部を抜粋して残しています。",
   },
 ];
 
@@ -22,10 +22,10 @@ export function Discography() {
   return (
     <section id="discography" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <p className="text-xs tracking-[0.38em] text-brand-strong uppercase">Discography</p>
-        <h2 className="mt-3 font-heading text-4xl tracking-[0.08em]">ディスコグラフィ</h2>
+        <p className="text-xs tracking-[0.38em] text-brand-strong uppercase">Works</p>
+        <h2 className="mt-3 font-heading text-4xl tracking-[0.08em]">作品</h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
-          CD・録音・著書などの紹介です。不要な案件では page.tsx からこのセクションを外してください。
+          音源、録音、書籍など、形に残した仕事の紹介です。
         </p>
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {works.map((work) => (

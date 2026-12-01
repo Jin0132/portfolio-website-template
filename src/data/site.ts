@@ -4,12 +4,12 @@
  */
 export const site = {
   locale: "ja",
-  title: "高橋 奏 | Pianist",
+  title: "青葉 リン | Works",
   description:
-    "ピアニスト・高橋奏の公式サイト。プロフィール、公演スケジュール、演奏動画、お問い合わせをご案内します。",
-  name: "高橋 奏",
-  nameEn: "Kanade Takahashi",
-  copyrightName: "Kanade Takahashi",
+    "青葉リンの公式サイト。プロフィール、予定、作品、映像、お問い合わせをご案内します。アーティストに限りません。コンサートとライブの欄も使えます。",
+  name: "青葉 リン",
+  nameEn: "Rin Aoba",
+  copyrightName: "Rin Aoba",
   sns: {
     twitter: "https://x.com/example",
     instagram: "https://instagram.com/example",
@@ -20,11 +20,11 @@ export const site = {
     pagePath: "/consult",
     pageTitle: "Webサイト制作のご相談",
     pageDescription:
-      "音楽家向けポートフォリオ／公演案内サイトの制作に関するご相談を受け付けています。",
+      "この見本と同じ構成の公式サイト制作に関するご相談を受け付けています。",
     kicker: "Website",
     heading: "Webサイト制作のご相談",
     intro:
-      "このサイトと同構成の公式ページ作成について、費用や公開方法を含めてご案内します。奏者への出演依頼などは、トップページのお問い合わせをご利用ください。",
+      "このサイトと同構成の公式ページ作成について、進め方や公開方法を含めてご案内します。ご本人への仕事の依頼は、トップページのお問い合わせをご利用ください。",
     formSubmit: "送信する",
     formName: "お名前",
     formEmail: "返信先メールアドレス",

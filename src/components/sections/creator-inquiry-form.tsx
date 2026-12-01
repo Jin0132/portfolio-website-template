@@ -4,10 +4,13 @@ import { useState, type FormEvent } from "react";
 
 import { site } from "@/data/site";
 
-const INBOX = "inkt.0132@icloud.com";
-const SUBJECT = "音楽家サイト制作についての問い合わせ";
+const INBOX = "otone.lab@gmail.com";
 
-export function CreatorInquiryForm() {
+export function CreatorInquiryForm({
+  subject = "公式サイト制作についての問い合わせ",
+}: {
+  subject?: string;
+}) {
   const { creator } = site;
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -42,7 +45,7 @@ export function CreatorInquiryForm() {
             name,
             email: replyTo,
             message,
-            _subject: SUBJECT,
+            _subject: subject,
             _captcha: "false",
             _template: "box",
           }),
